@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Advanced Custom Shortcuts - Options</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <img
+          class="brand-logo"
+          src="icons/logo.svg"
+          alt="Advanced Custom Shortcuts logo"
+        />
+        <h1>Advanced Custom Shortcuts</h1>
+        <p class="subtitle">
+          Manage your custom keyboard shortcuts and actions
+        </p>
+      </header>
+
+      <div class="content">
+        <div class="warning">
+          <strong>
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3 2.8 20h18.4L12 3Z" />
+              <path d="M12 9v5m0 3h.01" />
+            </svg>
+            Important:
+          </strong>
+          Make sure your shortcuts don't conflict
+          with Firefox's built-in shortcuts. Reserved shortcuts will be
+          automatically detected and rejected.
+        </div>
+
+        <div class="warning page-shortcut-warning" role="note">
+          <strong>
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3 2.8 20h18.4L12 3Z" />
+              <path d="M12 9v5m0 3h.01" />
+            </svg>
+            Potential warning:
+          </strong>
+          Shortcuts may not work on browser or protected pages because Firefox
+          restricts extensions there. Try a regular website or reload the page.
+        </div>
+
+        <form id="shortcutForm">
+          <label for="actionType">Action Type:</label>
+          <select id="actionType" name="actionType" required>
+            <option value="">-- Select an action --</option>
+            <optgroup label="Tabs and pages">
+              <option value="open_url">Open URL(s)</option>
+              <option value="reopen_last_closed_tab">Reopen Last Closed Tab</option>
+              <option value="move_to_new_window">Move Tab to New Window</option>
+              <option value="group:switch_tabs">Switch Tabs</option>
+              <option value="toggle_pin_tab">Pin or Unpin Current Tab</option>
+              <option value="toggle_mute_tab">Mute or Unmute Current Tab</option>
+              <option value="group:close_tabs">Close Tabs</option>
+              <option value="save_tab_session">Save Named Tab Session</option>
+              <option value="restore_tab_session">Restore Named Tab Session</option>
+            </optgroup>
+            <optgroup label="Legacy tab-position actions" hidden>
+              <option value="move_tab_first">Move Tab to First Position</option>
+              <option value="move_tab_last">Move Tab to Last Position</option>
+            </optgroup>
+            <optgroup label="Page view">
+              <option value="toggle_reader_mode">Toggle Reader View</option>
+              <option value="group:scroll_to">Scroll To</option>
+              <option value="group:zoom">Zoom</option>
+              <option value="group:text_size">Text Size</option>
+            </optgroup>
+            <optgroup label="Save and copy">
+              <option value="bookmark_page">Bookmark Current Page</option>
+              <option value="save_to_reading_list">Save to Reading List</option>
+              <option value="copy_clean_url">Copy Clean Page URL</option>
+              <option value="copy_page_details">Copy Page Title and Clean URL</option>
+            </optgroup>
+            <optgroup label="Search">
+              <option value="search_playlist">Search Playlist</option>
+              <option value="find_in_page">Search Text on Page</option>
+            </optgroup>
+            <optgroup label="Selected text">
+              <option value="search_selected_text">Search Selected Text</option>
+              <option value="translate_selected_text">
+                Translate Selected Text
+              </option>
+              <option value="read_selected_text">Read Selected Text Aloud</option>
+              <option value="highlight_selected_text">
+                Highlight Selected Text
+              </option>
+            </optgroup>
+            <optgroup label="Legacy direct actions" hidden>
+              <option value="previous_tab">Switch to Previous Tab</option>
+              <option value="next_tab">Switch to Next Tab</option>
+              <option value="close_duplicate_tabs">Close Duplicate Tabs</option>
+              <option value="close_other_tabs">Close Other Tabs</option>
+              <option value="scroll_to_top">Scroll to Top</option>
+              <option value="scroll_to_bottom">Scroll to Bottom</option>
+              <option value="zoom_in">Zoom In</option>
+              <option value="zoom_out">Zoom Out</option>
+              <option value="reset_zoom">Reset Zoom</option>
+              <option value="increase_text_size">Increase Text Size</option>
+              <option value="decrease_text_size">Decrease Text Size</option>
+            </optgroup>
+          </select>
+
+          <div id="shortcutFields"></div>
+
+          <div id="paramsContainer">
+            <!-- Dynamic params appear here -->
+          </div>
+
+          <div class="form-actions">
+            <button id="saveShortcutButton" type="submit">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 3h12l4 4v14H3V3h2Z" />
+                <path d="M7 3v6h10V3M7 21v-8h10v8" />
+              </svg>
+              <span id="saveShortcutLabel">Save Shortcut</span>
+            </button>
+            <button id="cancelEditButton" class="cancel-edit" type="button" hidden>
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" />
+              </svg>
+              Cancel edit
+            </button>
+          </div>
+        </form>
+
+        <h2>
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="2" />
+            <path d="M8 8h8M8 12h8M8 16h5" />
+          </svg>
+          Saved Shortcuts
+        </h2>
+        <div class="shortcut-tools">
+          <button id="exportShortcuts" class="tool-btn" type="button">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 15V3m-4 4 4-4 4 4M4 14v6h16v-6" />
+            </svg>
+            Export
+          </button>
+          <button id="importShortcuts" class="tool-btn" type="button">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 9v12m4-4-4 4-4-4M4 10V4h16v6" />
+            </svg>
+            Import
+          </button>
+          <input
+            id="importShortcutsFile"
+            type="file"
+            accept="application/json,.json"
+            hidden
+          />
+        </div>
+        <p class="tool-hint">
+          Imports merge shortcuts and saved tab sessions. Matching items are
+          replaced after confirmation.
+        </p>
+        <ul id="savedShortcuts">
+          <!-- Shortcuts will be loaded here -->
+        </ul>
+
+        <h2 class="sessions-heading">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 5h16M4 12h16M4 19h16" />
+            <circle cx="7" cy="5" r="1" />
+            <circle cx="7" cy="12" r="1" />
+            <circle cx="7" cy="19" r="1" />
+          </svg>
+          Saved Tab Sessions
+        </h2>
+        <ul id="savedTabSessionsList" class="saved-tab-sessions">
+          <!-- Saved tab sessions will be loaded here -->
+        </ul>
+      </div>
+
+      <footer>
+        <small>
+          This extension respects your privacy and does not collect any
+          personal data. Translate Selected Text sends the selected text to
+          Google Translate when activated.
+        </small>
+      </footer>
+    </div>
+
+    <script src="utils.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

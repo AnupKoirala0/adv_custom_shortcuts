@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Advanced Custom Shortcuts",
+  "version": "1.0.0",
+  "description": "Create and manage custom keyboard shortcuts for browser actions.",
+  "icons": {
+    "32": "icons/logo.svg",
+    "64": "icons/logo.svg"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "search",
+    "activeTab",
+    "sessions",
+    "bookmarks",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "utils.js",
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "utils.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_icon": "icons/logo.svg",
+    "default_popup": "popup.html",
+    "default_title": "Advanced Custom Shortcuts"
+  }
+}

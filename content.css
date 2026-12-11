@@ -1,0 +1,111 @@
+/* Injected by the browser via manifest content_scripts.css so it is not blocked by page CSP. */
+#acs-search-panel {
+  all: initial;
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: calc(100vw - 24px);
+  padding: 9px;
+  border: 1px solid #cbd9e5;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #ffffff, #edf5fb);
+  box-shadow: 0 8px 26px rgba(20, 45, 68, 0.3);
+  color: #24384b;
+  font: 14px/1.3 Arial, sans-serif;
+}
+#acs-search-panel[data-mode="playlist"] {
+  flex-wrap: wrap;
+  width: min(440px, calc(100vw - 24px));
+}
+#acs-search-panel * {
+  box-sizing: border-box;
+  font: inherit;
+}
+#acs-search-panel #acs-playlist-load {
+  flex: 1 0 100%;
+  min-height: 34px;
+  border-color: #b7cbd9;
+  background: #eaf3f8;
+  color: #24485d;
+  font-weight: 600;
+}
+#acs-search-panel #acs-playlist-load:disabled {
+  cursor: progress;
+  opacity: 1;
+}
+#acs-search-panel input {
+  width: min(280px, 42vw);
+  min-width: 100px;
+  padding: 8px 10px;
+  border: 1px solid #9db4c8;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #24384b;
+}
+#acs-search-panel input:focus {
+  outline: 2px solid #e7832c;
+  outline-offset: 1px;
+}
+#acs-search-panel button {
+  min-width: 32px;
+  padding: 7px 9px;
+  border: 1px solid #cbd9e5;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #3f6888;
+  cursor: pointer;
+}
+#acs-search-panel button:hover {
+  background: #fff3e4;
+  border-color: #f1bf86;
+}
+#acs-search-status {
+  min-width: 54px;
+  color: #526b80;
+  text-align: center;
+  white-space: nowrap;
+}
+#acs-playlist-load-lock {
+  all: initial;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(25, 45, 59, 0.22);
+  color: #24384b;
+  cursor: progress;
+  font: 16px/1.5 Arial, sans-serif;
+  text-align: center;
+}
+#acs-playlist-load-lock > div {
+  max-width: 420px;
+  padding: 20px 24px;
+  border: 1px solid #cbd9e5;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(20, 45, 68, 0.28);
+}
+#acs-playlist-load-progress {
+  display: block;
+  margin-top: 8px;
+  color: #526b80;
+  font-weight: 600;
+}
+mark[data-acs-find-match] {
+  padding: 0;
+  background: #ffe082 !important;
+  color: #17212b !important;
+}
+mark[data-acs-find-match][data-acs-find-active] {
+  background: #ff9f43 !important;
+  outline: 2px solid #d96816;
+}
+[data-acs-playlist-hidden="true"] {
+  display: none !important;
+}
